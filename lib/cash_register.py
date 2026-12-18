@@ -1,14 +1,18 @@
+
 class CashRegister:
+    # Set up the cash register with its starting values
     def __init__(self, discount=0):
         self.discount = discount
         self.total = 0
         self.items = []
         self.previous_transactions = []
 
+    # Get the current discount
     @property
     def discount(self):
         return self._discount
 
+    # Check that the discount is a valid integer between 0 and 100
     @discount.setter
     def discount(self, value):
         if type(value) == int and 0 <= value <= 100:
@@ -16,6 +20,7 @@ class CashRegister:
         else:
             print("Not valid discount")
 
+    # Add an item, update the total and record the transaction
     def add_item(self, item, price, quantity=1):
         self.total += price * quantity
 
@@ -30,6 +35,7 @@ class CashRegister:
 
         self.previous_transactions.append(transaction)
 
+    # Calculate and apply the discount to the total
     def apply_discount(self):
         if self.discount > 0:
             self.total = self.total * (100 - self.discount) / 100
@@ -37,6 +43,7 @@ class CashRegister:
         else:
             print("There is no discount to apply.")
 
+    # Remove the most recent transaction and update the register
     def void_last_transaction(self):
         if self.previous_transactions:
             transaction = self.previous_transactions.pop()
@@ -45,3 +52,4 @@ class CashRegister:
 
             for _ in range(transaction["quantity"]):
                 self.items.remove(transaction["item"])
+
